@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<title>README.html</title>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+
+</head>
+
+<body>
+
+<h1>🛡️ Linux NVIDIA Protect</h1>
+
+<h3>Backup, validação e atualização segura dos drivers NVIDIA no Linux</h3>
+
+<p><img src="https://img.shields.io/badge/Shell-Bash-blue?logo=gnu-bash" alt="Bash" title="" />
+<img src="https://img.shields.io/badge/Tested%20on-Debian%2012-red?logo=debian" alt="Debian" title="" />
+<img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT" title="" /></p>
+
+<hr />
+
+<p>O <strong>Linux NVIDIA Protect</strong> é um projeto de scripts Bash voltado para <strong>administradores Linux e usuários avançados</strong> que precisam garantir a <strong>integridade e segurança das atualizações de drivers NVIDIA</strong>.  </p>
+
+<p>O projeto nasceu de uma série de testes práticos em ambientes Debian, evoluindo para uma solução automatizada, validada e capaz de evitar falhas críticas durante atualizações de GPU.</p>
+
+<hr />
+
+<h2>⚙️ Recursos principais</h2>
+
+<ul>
+<li>🔍 <strong>Detecção automática</strong> da versão e tipo do driver (<code>open</code> ou <code>proprietário</code>);</li>
+<li>🧩 <strong>Backup completo</strong> dos pacotes <code>.deb</code> antes de qualquer atualização;</li>
+<li>🧪 <strong>Validação com <code>dpkg-deb</code></strong> para garantir integridade dos pacotes;</li>
+<li>🧠 <strong>Filtro inteligente</strong> que ignora pacotes genéricos, evitando falsos positivos;</li>
+<li>📬 <strong>Envio automático de relatórios por e-mail</strong> (<code>msmtp</code> ou <code>mailutils</code>);</li>
+<li>📄 <strong>Logs detalhados</strong> e cópia simulada de restauração;</li>
+<li>🕒 <strong>Agendamento automático via <code>cron</code></strong>.</li>
+</ul>
+
+<hr />
+
+<h2>🧠 Propósito do projeto</h2>
+
+<p>Atualizar drivers NVIDIA no Linux pode quebrar o ambiente gráfico caso ocorra incompatibilidade de kernel ou módulos. <br />
+Este projeto foi criado para <strong>proteger o sistema</strong>, fornecendo mecanismos de:</p>
+
+<ul>
+<li>Backup automático antes de qualquer modificação;  </li>
+<li>Validação real de integridade e compatibilidade;  </li>
+<li>Alerta preventivo por e-mail;  </li>
+<li>Futuro rollback automático (em desenvolvimento).</li>
+</ul>
+
+<hr />
+
+<h2>🧩 Estrutura do projeto</h2>
+
+<hr />
+
+<h2>🔍 Propósito de cada script</h2>
+
+<p>| Script | Propósito | Nível de segurança | Observações |
+|--------|------------|-------------------|--------------|
+| <strong><code>verifica_nvidia.sh</code></strong> | Faz varredura semanal de atualizações e envia alerta. | 🔒 Seguro | Ideal para agendamento via <code>cron</code>. |
+| <strong><code>testa_nvidia_seguro.sh</code></strong> | Simula o backup completo (sem alterar o sistema). | 🧪 Totalmente seguro | Teste inicial da estrutura de diretórios. |
+| <strong><code>testa_nvidia_seguro_fast.sh</code></strong> | Teste rápido com poucos pacotes. | 🧪 Seguro | Foco em desempenho e tempo de execução. |
+| <strong><code>testa_nvidia_autodetect.sh</code></strong> | Detecta automaticamente pacotes NVIDIA instalados. | 🧩 Semi-automático | Primeira versão autônoma. |
+| <strong><code>atualiza_nvidia_seguro.sh</code></strong> | Atualiza drivers NVIDIA com backup e rollback controlado. | ⚙️ Real | Usa <code>apt-mark hold/unhold</code> com logs. |
+| <strong><code>backup_nvidia_seguro.sh</code></strong> | Backup validado, aborta em inconsistências. | 🔒 Alta segurança | Versão base de validação de pacotes. |
+| <strong><code>backup_nvidia_seguro_final.sh</code></strong> | Versão final, validada com <code>dpkg-deb</code>, filtro inteligente e e-mail limpo. | ✅ Segurança máxima | Ignora pacotes genéricos e envia relatório limpo. |</p>
+
+<hr />
+
+<h2>🧬 Linha do tempo da evolução</h2>
+
+<p>| Fase | Script(s) | Avanço técnico | Resultado |
+|------|------------|----------------|------------|
+| 🧩 <strong>Fase 1 – Testes Iniciais</strong> | <code>testa_nvidia_seguro.sh</code>, <code>testa_nvidia_seguro_fast.sh</code> | Criação dos primeiros testes simulados. | Estrutura validada e segura. |
+| ⚙️ <strong>Fase 2 – Autodetecção</strong> | <code>testa_nvidia_autodetect.sh</code> | Identificação automática de pacotes NVIDIA via <code>dpkg-query</code>. | Autonomia e redução de erros manuais. |
+| 🔄 <strong>Fase 3 – Atualização Segura</strong> | <code>atualiza_nvidia_seguro.sh</code> | Processo de atualização controlado com backup e hold. | Atualização sem risco de falha de módulo. |
+| 🧱 <strong>Fase 4 – Backup Validado</strong> | <code>backup_nvidia_seguro.sh</code> | Implementação da verificação de consistência entre pacotes e driver ativo. | Base de backup confiável. |
+| 🧠 <strong>Fase 5 – Versão Final</strong> | <code>backup_nvidia_seguro_final.sh</code> | Validação por <code>dpkg-deb</code>, e-mail limpo e filtro anti–falso positivo. | Sistema seguro e auditável. |</p>
+
+<hr />
+
+<h2>🚀 Instalação</h2>
+
+<p>```bash
+git clone git@github.com:otluiz/linux-nvidia-protect.git
+cd linux-nvidia-protect
+sudo ./install.sh</p>
+
+</body>
+</html>
